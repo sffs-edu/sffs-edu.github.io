@@ -99,6 +99,7 @@ nav a:hover{color:var(--blue)}
     <a href="#proof">개요</a>
     <a href="#courses">교육과정</a>
     <a href="#stories">교육 후기</a>
+    <a href="#schedule">교육 일정</a>
     <a href="#faq">자주 묻는 질문</a>
   </nav>
 </div>
@@ -258,6 +259,28 @@ nav a:hover{color:var(--blue)}
 </section>
 
 <style>
+#schedule{padding-top:0}
+.sch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.sch button{padding:0;border:1px solid #d9dbe1;background:#fff;border-radius:16px;overflow:hidden;text-align:left;cursor:pointer;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;font:inherit;color:inherit}
+.sch button:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 14px 30px rgba(31,90,224,.12)}
+.sch .pic{aspect-ratio:4/5;overflow:hidden;background:var(--gray);border-bottom:1px solid var(--line)}
+.sch .pic img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.sch .info{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px}
+.sch .d{font-size:14px;font-weight:700;color:var(--blue)}
+.sch .t{font-size:17px;font-weight:700;line-height:1.4}
+.sch .pl{font-size:14px;color:var(--mute)}
+.sch .zoom{margin-top:8px;font-size:13px;font-weight:600;color:var(--sub)}
+@media(max-width:1000px){.sch{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.sch button{flex:0 0 min(300px,78%);scroll-snap-align:start}}
+.dlg img.lbposter{max-height:80vh;background:#fff;border:1px solid var(--line)}
+</style>
+<section class="sec" id="schedule">
+  <div class="wrap">
+    <h2 id="schHead">12월 교육 일정</h2>
+    <div class="sch" id="sch"></div>
+  </div>
+</section>
+
+<style>
 #faq{padding-top:0}
 .faqw{max-width:1040px;margin:0 auto}
 .faqw details{background:var(--gray);border-radius:10px;margin-bottom:14px}
@@ -393,9 +416,11 @@ let cur = "all";
    ▼ 내용은 content 폴더의 JSON 파일에서 불러와요 (관리자 화면에서 수정)
    ========================================================== */
 const media = p => String(p || "").replace(/^\//, "");
-let REASONS = [], VIDEOS = [], REVIEWS = [], GALLERY = [], FAQ = [], ROADMAP = [], MONTHLY = [], STATS = [];
+let SCHEDULE = [], REASONS = [], VIDEOS = [], REVIEWS = [], GALLERY = [], FAQ = [], ROADMAP = [], MONTHLY = [], STATS = [];
 const get = f => fetch("content/" + f + ".json", {cache:"no-cache"}).then(r => { if (!r.ok) throw r.status; return r.json(); });
-Promise.all(["settings","stats","roadmap","videos","reviews","gallery","faq","reasons"].map(get)).then(([st, sx, rm, vd, rv, gl, fq, rs]) => {
+Promise.all(["settings","stats","roadmap","videos","reviews","gallery","faq","reasons","schedule"].map(f => get(f).catch(e => f === "schedule" ? {items:[]} : Promise.reject(e)))).then(([st, sx, rm, vd, rv, gl, fq, rs, sc]) => {
+  if (sc.heading) $("schHead").textContent = sc.heading;
+  SCHEDULE = (sc.items || []).map(x => ({...x, image: media(x.image)}));
   document.querySelectorAll("[data-apply]").forEach(a => a.href = st.apply_url);
   $("heroTitle").innerHTML = String(st.hero_title || "").split("\n").map(esc).join("<br>");
   $("heroPill").textContent = st.hero_pill || "";
@@ -505,6 +530,13 @@ function start(){
   /* 사진 */
   $("gal").innerHTML = GALLERY.map((g,i) => `<button type="button" data-g="${i}" aria-label="${esc(g.cap)} 크게 보기"><img src="${esc(g.src)}" alt="${esc(g.cap)}"></button>`).join("");
   
+  /* 교육 일정 */
+  $("sch").innerHTML = SCHEDULE.map((x,i) => `<button type="button" data-s="${i}" aria-label="${esc(x.title)} 일정표 크게 보기">
+    <div class="pic"><img src="${esc(x.image)}" alt="${esc(x.title)} 일정표" loading="lazy"></div>
+    <div class="info"><span class="d">${esc(x.date)}</span><span class="t">${esc(x.title)}</span><span class="pl">${esc(x.place || "")}</span><span class="zoom">일정표 크게 보기 ›</span></div></button>`).join("");
+  $("schedule").hidden = !SCHEDULE.length;
+  document.querySelector('#tabbar a[href="#schedule"]').hidden = !SCHEDULE.length;
+
   /* FAQ */
   $("faqList").innerHTML = FAQ.map(f => `<details><summary>${esc(f.q)}</summary>
     ${f.a ? `<p>${esc(f.a)}</p>` : `<p class="todo">답변을 입력해 주세요.</p>`}</details>`).join("");
@@ -540,6 +572,9 @@ function start(){
     if (go) { cur = go.dataset.go; drawTabs(); drawReviews(); $("tabs").scrollIntoView({block:"center"}); return; }
     const c = e.target.closest("[data-c]");
     if (c) { cur = c.dataset.c; drawTabs(); drawReviews(); return; }
+    const sb = e.target.closest("[data-s]");
+    if (sb) { const x = SCHEDULE[+sb.dataset.s];
+      open(`<img class="lbposter" src="${esc(x.image)}" alt="${esc(x.title)} 일정표"><p class="lbcap">${esc(x.date)} · ${esc(x.title)}</p>`); return; }
     const r = e.target.closest("[data-i]");
     if (r) { const x = REVIEWS[+r.dataset.i];
       open(`<h3>${esc(x.session)}</h3><p style="color:var(--mute);font-size:15px">${esc(x.date)} · ${esc(x.region)}${x.who ? " · " + esc(x.who) : ""}</p><p>${esc(x.text)}</p>`); return; }
@@ -565,7 +600,7 @@ function start(){
     el.style.setProperty("--d", (Math.max(0, sib.indexOf(el)) % 5 * 0.09) + "s");
     el.classList.add("rv-up");
   });
-  document.querySelectorAll("#courses .rtitle, #courses .tracks, #courses .why-h, #courses .whys, #stories h2, #stories .vids, #stories .tabs, #stories .rail, #stories .gal, #faq h2, #faq #faqList, #faq .ask")
+  document.querySelectorAll("#courses .rtitle, #courses .tracks, #courses .why-h, #courses .whys, #stories h2, #stories .vids, #stories .tabs, #stories .rail, #stories .gal, #schedule h2, #schedule .sch, #faq h2, #faq #faqList, #faq .ask")
     .forEach(el => el.classList.add("rv-up"));
   if (!still && "IntersectionObserver" in window) {
     const revIo = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); revIo.unobserve(en.target); } }), {rootMargin:"0px 0px -8% 0px"});

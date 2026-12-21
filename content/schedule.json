@@ -1,0 +1,33 @@
+{
+  "heading": "12월 교육 일정",
+  "items": [
+    {
+      "date": "12.4 (금)",
+      "course": "DBCC",
+      "title": "DB Contact Class",
+      "place": "강남사옥 14층 중교육장",
+      "image": "/media/schedule-2612-dbcc.jpg"
+    },
+    {
+      "date": "12.10 (목) ~ 12.11 (금)",
+      "course": "신입RC 레벨업 과정",
+      "title": "신입RC Level-Up 1박 2일 과정",
+      "place": "유성캠퍼스 교육동 108호",
+      "image": "/media/schedule-2612-levelup.jpg"
+    },
+    {
+      "date": "12.12 (토)",
+      "course": "컨설팅 전문가 과정",
+      "title": "컨설팅 전문가 과정 · 의료비 컨설팅",
+      "place": "청량리사옥 17층 대교육장",
+      "image": "/media/schedule-2612-expert.jpg"
+    },
+    {
+      "date": "12.17 (목)",
+      "course": "DBMC",
+      "title": "DB Master Class · 고객관리 X 보상 편",
+      "place": "청량리사옥 17층 대교육장",
+      "image": "/media/schedule-2612-dbmc.jpg"
+    }
+  ]
+}
