@@ -15,6 +15,24 @@ content:
       - { name: bar_highlight, label: 아래 떠 있는 바 - 파란 글씨, type: string, description: "예: 2027년 2월 교육" }
       - { name: bar_text, label: 아래 떠 있는 바 - 이어지는 글씨, type: string, description: "예: 신청 중" }
 
+  - name: reasons
+    label: 교육이 다른 이유 (파란 카드 4장)
+    type: file
+    path: content/reasons.json
+    list: true
+    fields:
+      - name: icon
+        label: 아이콘
+        type: select
+        options:
+          values:
+            - { value: expert, label: 사람 (강사진) }
+            - { value: call, label: 전화 (녹취·상담) }
+            - { value: steps, label: 계단 (단계별 과정) }
+            - { value: share, label: 화살표 (자료 공유) }
+      - { name: title, label: 카드 제목, type: text, description: "줄을 바꾸면 화면에서도 줄이 바뀌어요" }
+      - { name: text, label: 카드 설명, type: text }
+
   - name: reviews
     label: 교육 후기
     type: file
