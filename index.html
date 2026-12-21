@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:light;--bg:#fff;--gray:#f7f7f8;--line:#e5e7eb;--ink:#111;--sub:#4b5563;--mute:#9ca3af;--blue:#1f5ae0;--blue-d:#1747b8;--tint:#eaf0ff;--warn:#b45309}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -26,7 +26,7 @@ img{max-width:100%}
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header{position:relative;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:60px;max-width:none}
 .logo{text-decoration:none;display:flex;flex-direction:column;gap:3px;justify-self:start}
 .logo img{display:block;height:20px;width:auto}
@@ -34,7 +34,7 @@ header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
 nav{display:flex;gap:clamp(8px,4vw,64px)}
 nav a{text-decoration:none;font-size:16px;padding:16px 4px;color:#222}
 nav a:hover{color:var(--blue)}
-@media(max-width:720px){header .wrap{grid-template-columns:1fr;gap:0;min-height:0;padding-top:10px}nav{overflow-x:auto;scrollbar-width:none;gap:4px;margin:0 calc(-1 * clamp(16px,3.5vw,52px));padding:0 clamp(16px,3.5vw,52px)}nav::-webkit-scrollbar{display:none}nav a{flex:none;font-size:15px;padding:12px 10px 12px 0;margin-right:10px}}
+@media(max-width:720px){header .wrap{grid-template-columns:1fr}nav{display:none}}
 </style>
 <header>
   <div class="wrap">
@@ -42,6 +42,7 @@ nav a:hover{color:var(--blue)}
     <nav>
       <a href="#proof">개요</a>
       <a href="#courses">교육과정</a>
+      <a href="#why">교육 특장점</a>
       <a href="#stories">교육 후기</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
@@ -94,16 +95,38 @@ nav a:hover{color:var(--blue)}
 </section>
 
 <style>
-#proof{background:#fff}
-.proof-sub{text-align:center;color:var(--sub);font-size:17px;margin:calc(12px - clamp(28px,4vw,48px)) 0 40px}
+.tabbar{position:sticky;top:12px;z-index:19;display:flex;justify-content:center;padding:0 12px;margin-top:-30px;pointer-events:none}
+.tabbar nav{pointer-events:auto;display:flex;gap:2px;background:var(--blue);border-radius:999px;padding:5px;box-shadow:0 8px 24px rgba(31,90,224,.28);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tabbar nav::-webkit-scrollbar{display:none}
+.tabbar a{flex:none;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:10px 22px;border-radius:999px;transition:background .2s,color .2s}
+.tabbar a:hover{background:rgba(255,255,255,.14)}
+.tabbar a[aria-current]{background:#fff;color:var(--blue)}
+@media(max-width:600px){.tabbar{top:8px;margin-top:-24px}.tabbar a{font-size:14px;padding:9px 14px}}
+</style>
+<div class="tabbar" id="tabbar">
+  <nav aria-label="섹션 이동">
+    <a href="#proof">개요</a>
+    <a href="#courses">교육과정</a>
+    <a href="#why">교육 특장점</a>
+    <a href="#stories">교육 후기</a>
+    <a href="#faq">자주 묻는 질문</a>
+  </nav>
+</div>
+
+<style>
+#proof{background:linear-gradient(125deg,#123c9c 0%,#1f5ae0 48%,#4f86ff 100%);color:#fff;position:relative;overflow:hidden}
+#proof::before{content:"";position:absolute;width:60vw;height:60vw;max-width:780px;max-height:780px;right:-18vw;top:-22vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent)}
+#proof .wrap{position:relative}
+#proof h2{color:#fff}
+.proof-sub{text-align:center;color:rgba(255,255,255,.82);font-size:17px;margin:calc(12px - clamp(28px,4vw,48px)) 0 40px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stat{background:var(--gray);border-radius:18px;padding:30px 20px;text-align:center}
-.stat b{display:block;font-size:clamp(34px,4.4vw,56px);line-height:1.1;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
-.stat b small{font-size:.45em;margin-left:2px;color:var(--ink)}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:30px 20px;text-align:center;backdrop-filter:blur(4px)}
+.stat b{display:block;font-size:clamp(34px,4.4vw,56px);line-height:1.1;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.stat b small{font-size:.45em;margin-left:2px;color:rgba(255,255,255,.85)}
 .stat span{display:block;margin-top:8px;font-size:16px;font-weight:600}
-.stat em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:2px}
-.grow{margin-top:40px;background:var(--gray);border-radius:18px;padding:28px clamp(16px,3vw,36px) 20px}
+.stat em{display:block;font-style:normal;font-size:13px;color:rgba(255,255,255,.72);margin-top:2px}
+.grow{margin-top:40px;background:#fff;color:var(--ink);border-radius:18px;padding:28px clamp(16px,3vw,36px) 20px;box-shadow:0 12px 40px rgba(8,28,90,.25)}
 .grow h3{margin:0 0 4px;font-size:19px}
 .grow p{margin:0 0 22px;color:var(--sub);font-size:14px}
 .bars{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:clamp(4px,1vw,12px);align-items:end;height:220px}
@@ -114,7 +137,7 @@ nav a:hover{color:var(--blue)}
 .gb:last-child b{color:var(--blue);font-size:14px}
 .mon{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:clamp(4px,1vw,12px);margin-top:8px;text-align:center;font-size:12px;color:var(--mute)}
 @media(max-width:700px){.gb b{display:none}.gb:last-child b{display:block}.mon span:nth-child(even){visibility:hidden}}
-.src{font-size:13px;color:var(--mute);text-align:right;margin:12px 0 0}
+.src{font-size:13px;color:rgba(255,255,255,.7);text-align:right;margin:14px 0 0}
 </style>
 <section class="sec" id="proof">
   <div class="wrap">
@@ -122,7 +145,7 @@ nav a:hover{color:var(--blue)}
     <p class="proof-sub">전국 8개 지역에서, 1년 동안 이만큼의 RC와 함께 성장했어요.</p>
     <div class="stats" id="stats"></div>
     <div class="grow">
-      <h3>누적 수강생 성장</h3>
+      <h3>누적 참석 인원 성장</h3>
       <p>월별 교육 참석 인원을 더한 누적 인원이에요.</p>
       <div class="bars" id="bars"></div>
       <div class="mon" id="mon"></div>
@@ -173,6 +196,32 @@ nav a:hover{color:var(--blue)}
 </section>
 
 <style>
+#why{padding-top:0}
+.why-h{font-size:clamp(26px,3.4vw,40px);line-height:1.25;margin:0 0 clamp(28px,4vw,44px);font-weight:800;text-wrap:balance}
+.why-h em{font-style:normal;color:var(--blue)}
+.whys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1000px){.whys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.whys{grid-template-columns:minmax(0,1fr)}}
+.why{position:relative;overflow:hidden;border-radius:20px;padding:28px 24px 30px;min-height:230px;color:#fff;background:linear-gradient(170deg,#1f5ae0 0%,#3f78ff 60%,#8fb0ff 100%);display:flex;flex-direction:column;gap:12px}
+.why:nth-child(2){background:linear-gradient(170deg,#1a4fd0 0%,#3570f5 60%,#86a9ff 100%)}
+.why:nth-child(3){background:linear-gradient(170deg,#1747b8 0%,#2f66e8 60%,#7ea2fb 100%)}
+.why:nth-child(4){background:linear-gradient(170deg,#123c9c 0%,#2a5cd8 60%,#7697f2 100%)}
+.why .wi{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.why .wi svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.why h3{margin:6px 0 0;font-size:21px;line-height:1.35;white-space:pre-line}
+.why p{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.88);white-space:pre-line}
+@media(max-width:560px){.why{min-height:0}}
+</style>
+<section class="sec" id="why">
+  <div class="wrap">
+    <h2 class="why-h" style="text-align:left"><em>영업개발파트 교육</em>은 이렇게 달라요</h2>
+    <div class="whys" id="whys"></div>
+  </div>
+</section>
+
+
+<style>
+#storyTitle .hl{font-style:normal;color:var(--blue)}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;margin-bottom:56px}
 .vid{text-decoration:none;display:block;background:none;border:0;padding:0;text-align:left;cursor:pointer}
 .vid .th{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#1b2440}
@@ -211,7 +260,7 @@ nav a:hover{color:var(--blue)}
 </style>
 <section class="sec" id="stories">
   <div class="wrap">
-    <h2>교육 후기</h2>
+    <h2 id="storyTitle">영업개발파트와 함께한 <em class="hl">2,245번</em>의 성장 이야기</h2>
     <div class="vids" id="vids"></div>
     <p id="loadErr" hidden style="text-align:center;color:var(--mute)">내용을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>
     <div class="tabs" id="tabs" role="toolbar" aria-label="과정별 후기"></div>
@@ -341,9 +390,9 @@ let cur = "all";
    ▼ 내용은 content 폴더의 JSON 파일에서 불러와요 (관리자 화면에서 수정)
    ========================================================== */
 const media = p => String(p || "").replace(/^\//, "");
-let VIDEOS = [], REVIEWS = [], GALLERY = [], FAQ = [], ROADMAP = [], MONTHLY = [], STATS = [];
+let REASONS = [], VIDEOS = [], REVIEWS = [], GALLERY = [], FAQ = [], ROADMAP = [], MONTHLY = [], STATS = [];
 const get = f => fetch("content/" + f + ".json", {cache:"no-cache"}).then(r => { if (!r.ok) throw r.status; return r.json(); });
-Promise.all(["settings","stats","roadmap","videos","reviews","gallery","faq"].map(get)).then(([st, sx, rm, vd, rv, gl, fq]) => {
+Promise.all(["settings","stats","roadmap","videos","reviews","gallery","faq","reasons"].map(get)).then(([st, sx, rm, vd, rv, gl, fq, rs]) => {
   document.querySelectorAll("[data-apply]").forEach(a => a.href = st.apply_url);
   $("heroTitle").innerHTML = String(st.hero_title || "").split("\n").map(esc).join("<br>");
   $("heroPill").textContent = st.hero_pill || "";
@@ -351,7 +400,7 @@ Promise.all(["settings","stats","roadmap","videos","reviews","gallery","faq"].ma
   $("barText").innerHTML = `<em>${esc(st.bar_highlight)}</em> ${esc(st.bar_text)}`;
   MONTHLY = (sx.monthly || []).map(m => [m.month, +m.attendees || 0, +m.sessions || 0]);
   STATS = [
-    {v: MONTHLY.reduce((a,m) => a + m[1], 0), unit:"명", label:"누적 수강생", note:"교육 참석 연인원"},
+    {v: MONTHLY.reduce((a,m) => a + m[1], 0), unit:"명", label:"누적 참석 인원", note:"회차별 참석 인원의 합"},
     {v: +sx.courses || 0, unit:"개", label:"운영 과정", note: sx.courses_note || ""},
     {v: MONTHLY.reduce((a,m) => a + m[2], 0), unit:"회", label:"교육 운영 회차", note: sx.region_note || ""},
     {v: +sx.avg_score || 0, unit:"점", label:"평균 강의 만족도", note: sx.avg_note || "", dec:1}
@@ -362,10 +411,29 @@ Promise.all(["settings","stats","roadmap","videos","reviews","gallery","faq"].ma
   REVIEWS = rv;
   GALLERY = gl.filter(g => g.image).map(g => ({src:media(g.image), cap:g.caption || ""}));
   FAQ = fq;
+  REASONS = rs;
   start();
 }).catch(() => { $("loadErr").hidden = false; });
 
 function start(){
+  /* 교육 특장점 카드 */
+  const WICON = {
+    expert:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M15.5 4.5l1.5-1.5M19 8h2"/>',
+    call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',
+    steps:'<path d="M4 20h4v-5h4v-5h4V5h4"/>',
+    share:'<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>'
+  };
+  $("whys").innerHTML = REASONS.map(r => `<div class="why"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true">${WICON[r.icon] || WICON.expert}</svg></span><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div>`).join("");
+  /* 후기 섹션 제목 숫자 */
+  $("storyTitle").querySelector(".hl").textContent = MONTHLY.reduce((a,m) => a + m[1], 0).toLocaleString("ko-KR") + "번";
+  /* 떠 있는 탭 바: 지금 보는 섹션 표시 */
+  const tabs2 = [...document.querySelectorAll("#tabbar a")];
+  const spy = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    tabs2.forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id));
+    const on = tabs2.find(a => a.hasAttribute("aria-current")); on?.scrollIntoView({block:"nearest", inline:"center"});
+  }), {rootMargin:"-45% 0px -50% 0px"});
+  ["proof","courses","why","stories","faq"].forEach(id => $(id) && spy.observe($(id)));
 /* 성과 숫자 */
   const fmt = (n,d) => d ? n.toFixed(d) : Math.round(n).toLocaleString("ko-KR");
   $("stats").innerHTML = STATS.map((x,i) => `<div class="stat"><b data-s="${i}">${fmt(x.v,x.dec)}<small>${esc(x.unit)}</small></b><span>${esc(x.label)}</span><em>${esc(x.note)}</em></div>`).join("");
