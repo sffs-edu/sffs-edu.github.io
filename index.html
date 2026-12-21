@@ -299,11 +299,13 @@ footer .top img{height:20px;width:auto;display:block;margin-bottom:12px}
 footer .top p{margin:0;font-weight:600}
 footer .contact{padding-block:26px 30px}
 footer .contact p{margin:0}
-footer .contact .ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px;font-size:15px;color:#333}
+footer .contact .ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;font-size:15px;color:#333}
 footer .contact .ph b{font-size:16px;color:#111}
 footer .contact a{color:inherit;text-decoration:none;font-weight:700}
 footer .contact a:hover{color:var(--blue)}
-footer .contact .hr{margin-top:8px;font-size:14px;color:var(--sub)}
+footer .contact .hr{font-size:14px;color:var(--sub)}
+footer .contact .sep{font-style:normal;color:#bbb;margin:0 -8px}
+@media(max-width:560px){footer .contact .sep{display:none}footer .contact .ph b{flex-basis:100%}}
 footer .contact .cr{margin-top:14px;font-size:13px;color:var(--mute)}
 footer .bot{padding-block:22px;color:var(--mute)}
 footer .bot p{margin:0}
@@ -320,8 +322,7 @@ footer .bot p{margin:0}
     <div>※ 본 페이지는 삼성화재금융서비스 RC 전용입니다. 외부 공유를 금지합니다.</div>
   </div>
   <div class="wrap contact">
-    <p class="ph"><b>문의사항</b><span>영업개발파트 박소리 프로 <a href="tel:02-2174-2387">02-2174-2387</a></span><span>영업개발파트 이모세 프로 <a href="tel:02-2174-2397">02-2174-2397</a></span></p>
-    <p class="hr">상담시간 : 평일 09:00~18:00 (점심시간 11:30~13:00)</p>
+    <p class="ph"><b>문의사항</b><i class="sep" aria-hidden="true">l</i><span>영업개발파트 박소리 프로 <a href="tel:02-2174-2387">02-2174-2387</a></span><span>영업개발파트 이모세 프로 <a href="tel:02-2174-2397">02-2174-2397</a></span><span class="hr">(평일 09:00~18:00 / 점심시간 11:30~13:00)</span></p>
     <p class="cr">COPYRIGHT © 2026 삼성화재금융서비스. ALL RIGHTS RESERVED.</p>
   </div>
 </footer>
