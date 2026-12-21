@@ -20,7 +20,13 @@ img{max-width:100%}
 .sec{padding-block:clamp(64px,8vw,110px)}
 .sec>h2,.sec .wrap>h2{text-wrap:balance;font-size:clamp(26px,3.4vw,38px);line-height:1.2;margin:0 0 clamp(28px,4vw,48px);text-align:center;font-weight:800}
 .note{font-size:13px;color:var(--warn);text-align:center;margin:-28px 0 28px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* 움직임 효과 */
+.js-anim .rv-up{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js-anim .rv-up.in{opacity:1;transform:none}
+@keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+@keyframes shine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(260%) skewX(-20deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js-anim .rv-up{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -57,6 +63,12 @@ nav a:hover{color:var(--blue)}
 .apply{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(380px,100%);min-height:84px;margin-top:30px;padding:0 30px;border-radius:16px;color:#fff;font-size:21px;font-weight:800;text-decoration:none;border:1px solid rgba(255,255,255,.45);background:linear-gradient(115deg,#4f86ff 0%,#1f5ae0 100%);box-shadow:0 12px 34px rgba(31,90,224,.4),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
 .apply::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%);pointer-events:none}
 .apply:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(31,90,224,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.hero .brand,.hero h1,.hero .pill,.apply{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.15s}.hero .pill{animation-delay:.35s}.apply{animation-delay:.55s}
+.apply .glint{position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3.6s ease-in-out 1.6s infinite;pointer-events:none}
+.scrolldown{position:absolute;left:50%;bottom:44px;z-index:1;width:44px;height:44px;display:grid;place-items:center;color:#fff;opacity:.85;animation:bob 1.8s ease-in-out infinite;text-decoration:none}
+.scrolldown svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.scrolldown{bottom:36px}}
 .apply .arr{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:22px;line-height:1;padding-bottom:3px}
 @media(max-width:900px){.hero .wrap{flex-direction:column;align-items:center;text-align:center}.hero .txt{flex:none}.hero .brand img{margin-inline:auto}.hero .pill,.apply{margin-inline:auto}}
 </style>
@@ -67,9 +79,10 @@ nav a:hover{color:var(--blue)}
       <div class="brand"><img src="media/logo.png" alt="삼성화재금융서비스"></div>
       <h1 id="heroTitle">RC의 전문성을 높이는 교육,<br>영업의 성장을 이끄는 교육</h1>
       <div class="pill" id="heroPill">신입부터 경력까지, 체계적인 RC 역량 강화 교육</div>
-      <a class="apply" id="heroApply" data-apply href="https://sffs.fnkorea.com/board/board_thumb.asp?bg_idx=133" target="_blank" rel="noopener"><span>교육 신청하기</span><span class="arr" aria-hidden="true">›</span></a>
+      <a class="apply" id="heroApply" data-apply href="https://sffs.fnkorea.com/board/board_thumb.asp?bg_idx=133" target="_blank" rel="noopener"><span class="glint" aria-hidden="true"></span><span>교육 신청하기</span><span class="arr" aria-hidden="true">›</span></a>
     </div>
   </div>
+  <a class="scrolldown" href="#proof" aria-label="아래로 이동"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>
 
 <style>
@@ -188,6 +201,7 @@ nav a:hover{color:var(--blue)}
 .why .wi svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .why h3{margin:6px 0 0;font-size:21px;line-height:1.35;white-space:pre-line}
 .why p{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.88);white-space:pre-line}
+.why{transition:transform .25s,box-shadow .25s}.why:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(31,90,224,.3)}
 @media(max-width:560px){.why{min-height:0}}
 </style>
 
@@ -416,7 +430,7 @@ function start(){
   $("bars").innerHTML = cum.map((c, k) => {
     const t = cum.length > 1 ? k / (cum.length - 1) : 1;
     const g = `linear-gradient(180deg,${mix("a9c2ff", "1747b8", t)} 0%,${mix("dfe8ff", "4f86ff", t)} 100%)`;
-    return `<div class="gb"><b>${fmt(c)}</b><i style="height:${(c/top*86).toFixed(1)}%;background:${g}"></i></div>`;
+    return `<div class="gb"><b style="opacity:0;transition:opacity .4s ${(k*0.07+0.5).toFixed(2)}s">${fmt(c)}</b><i data-h="${(c/top*86).toFixed(1)}" style="height:0;transition-delay:${(k*0.07).toFixed(2)}s;background:${g}"></i></div>`;
   }).join("");
   $("mon").innerHTML = MONTHLY.map(m => `<span>${esc(m[0])}</span>`).join("");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -429,6 +443,9 @@ function start(){
     });
   }), {threshold:.4});
   countIo.observe($("stats"));
+  const growBars = () => document.querySelectorAll("#bars .gb").forEach(b => { b.querySelector("i").style.height = b.querySelector("i").dataset.h + "%"; b.querySelector("b").style.opacity = 1; });
+  if (still) growBars(); else { const barIo = new IntersectionObserver(es => { if (es[0].isIntersecting) { barIo.disconnect(); growBars(); } }, {threshold:.35}); barIo.observe($("bars")); }
+
   
   /* 로드맵 */
   $("tracks").innerHTML = ROADMAP.map(t => `<div class="track-c"><h4><span>${esc(t.tag)}</span>${esc(t.track)}</h4>
@@ -522,6 +539,18 @@ function start(){
   
   addEventListener("claude:export", e => e.detail.setRows("#track", REVIEWS.map(r => ({분류:cName(r.course), 과정:r.session, 교육월:r.date, 지역:r.region, 교육생:r.who||"", 후기:r.text}))));
   
+  /* 스크롤하면 나타나는 효과 */
+  const revealSel = ".sec h2, .rtitle, .why-h, .proof-sub, .stat, .grow, .track-c, .why, .vid, .tabs, .gal button, .faqw details, .ask";
+  document.querySelectorAll(revealSel).forEach(el => {
+    const sib = [...el.parentElement.children].filter(x => x.matches(revealSel));
+    el.style.setProperty("--d", (Math.max(0, sib.indexOf(el)) % 5 * 0.09) + "s");
+    el.classList.add("rv-up");
+  });
+  if (!still && "IntersectionObserver" in window) {
+    const revIo = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); revIo.unobserve(en.target); } }), {rootMargin:"0px 0px -8% 0px"});
+    document.querySelectorAll(".rv-up").forEach(el => revIo.observe(el));
+    document.documentElement.classList.add("js-anim");
+  }
   drawTabs(); drawReviews();
 }
 }
