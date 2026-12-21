@@ -49,24 +49,6 @@ nav a:hover{color:var(--blue)}
   </div>
 </header>
 
-<style>
-.quick{position:fixed;right:0;top:40%;z-index:15;display:flex;align-items:stretch}
-@media(max-width:720px){.quick{display:none}}
-.qtab{width:36px;border:0;border-radius:10px 0 0 10px;background:var(--blue);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0;min-height:150px}
-.qtab b{writing-mode:vertical-rl;font-size:13px;letter-spacing:.12em}
-.qpanel{display:none;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-right:0;padding:12px;box-shadow:-6px 6px 24px rgba(0,0,0,.08)}
-.quick.open .qpanel{display:flex}
-.qpanel a{display:block;text-decoration:none;padding:12px 16px;border-radius:10px;background:var(--gray);min-width:180px}
-.qpanel a b{display:block;font-size:15px}
-.qpanel a span{font-size:13px;color:var(--sub)}
-</style>
-<div class="quick" id="quick">
-  <div class="qpanel">
-    <a data-apply href="https://sffs.fnkorea.com/board/board_thumb.asp?bg_idx=133" target="_blank" rel="noopener"><b>교육 신청</b><span>신청 게시판으로 이동</span></a>
-    <a href="#faq"><b>자주 묻는 질문</b><span>신청·취소·준비물 안내</span></a>
-  </div>
-  <button type="button" class="qtab" id="qtab" aria-expanded="false" aria-label="퀵메뉴 열기"><b>QUICK</b><span aria-hidden="true">‹</span></button>
-</div>
 
 <style>
 .hero{position:relative;overflow:hidden;color:#fff;background:#1b2440;min-height:min(86vh,760px);display:flex;align-items:center}
@@ -76,11 +58,14 @@ nav a:hover{color:var(--blue)}
 .hero .txt{flex:1 1 560px}
 .hero .brand img{display:block;height:clamp(24px,3vw,34px);width:auto;margin-bottom:20px}
 .hero h1{font-size:clamp(25px,4.6vw,56px);line-height:1.3;margin:0 0 26px;font-weight:800}
-@media(max-width:600px){.hero{min-height:460px}.hero .wrap{padding-block:56px 48px;gap:28px}.hero .brand img{height:24px;margin-bottom:16px}.hero h1{font-size:min(6.3vw,30px);margin-bottom:18px}.hero .pill{font-size:min(3.4vw,14px);padding:9px 12px;white-space:nowrap}.apply{min-height:56px;font-size:17px}}
+@media(max-width:600px){.hero{min-height:460px}.hero .wrap{padding-block:56px 48px;gap:28px}.hero .brand img{height:24px;margin-bottom:16px}.hero h1{font-size:min(6.3vw,30px);margin-bottom:18px}.hero .pill{font-size:min(3.4vw,14px);padding:9px 12px;white-space:nowrap}.apply{min-height:68px;font-size:18px;margin:24px auto 0}.hero .pill{margin-inline:auto}}
 .hero .pill{display:inline-block;background:var(--blue);font-weight:700;font-size:clamp(15px,1.6vw,20px);padding:10px 22px;border-radius:10px}
-.apply{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(300px,100%);min-height:64px;padding:0 24px;border-radius:10px;background:var(--blue);color:#fff;font-size:18px;font-weight:700;text-decoration:none;transition:background .15s}
-.apply:hover{background:var(--blue-d)}
-@media(max-width:900px){.hero .wrap{flex-direction:column;align-items:center;text-align:center}.hero .txt{flex:none}.hero .brand img{margin-inline:auto}}
+.hero .pill{display:table}
+.apply{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(380px,100%);min-height:84px;margin-top:30px;padding:0 30px;border-radius:16px;color:#fff;font-size:21px;font-weight:800;text-decoration:none;border:1px solid rgba(255,255,255,.45);background:linear-gradient(115deg,#18d0ff 0%,#1f6bff 42%,#0b3cf0 62%,#8d8cff 100%);box-shadow:0 12px 34px rgba(20,90,255,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.apply::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%);pointer-events:none}
+.apply:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(20,90,255,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.apply .arr{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:22px;line-height:1;padding-bottom:3px}
+@media(max-width:900px){.hero .wrap{flex-direction:column;align-items:center;text-align:center}.hero .txt{flex:none}.hero .brand img{margin-inline:auto}.hero .pill,.apply{margin-inline:auto}}
 </style>
 <section class="hero" id="top">
   <video id="heroVideo" src="media/hero.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.remove()"></video>
@@ -89,8 +74,8 @@ nav a:hover{color:var(--blue)}
       <div class="brand"><img src="media/logo.png" alt="삼성화재금융서비스"></div>
       <h1 id="heroTitle">RC의 전문성을 높이는 교육,<br>영업의 성장을 이끄는 교육</h1>
       <div class="pill" id="heroPill">신입부터 경력까지, 체계적인 RC 역량 강화 교육</div>
+      <a class="apply" id="heroApply" data-apply href="https://sffs.fnkorea.com/board/board_thumb.asp?bg_idx=133" target="_blank" rel="noopener"><span>교육 신청하기</span><span class="arr" aria-hidden="true">›</span></a>
     </div>
-    <a class="apply" id="heroApply" data-apply href="https://sffs.fnkorea.com/board/board_thumb.asp?bg_idx=133" target="_blank" rel="noopener">교육 신청하기 <span aria-hidden="true">›</span></a>
   </div>
 </section>
 
@@ -218,7 +203,6 @@ nav a:hover{color:var(--blue)}
 
 
 <style>
-#storyTitle .hl{font-style:normal;color:var(--blue)}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;margin-bottom:56px}
 .vid{text-decoration:none;display:block;background:none;border:0;padding:0;text-align:left;cursor:pointer}
 .vid .th{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#1b2440}
@@ -257,7 +241,7 @@ nav a:hover{color:var(--blue)}
 </style>
 <section class="sec" id="stories">
   <div class="wrap">
-    <h2 id="storyTitle">영업개발파트와 함께한 <em class="hl">2,245번</em>의 성장 이야기</h2>
+    <h2>교육 후기</h2>
     <div class="vids" id="vids"></div>
     <p id="loadErr" hidden style="text-align:center;color:var(--mute)">내용을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>
     <div class="tabs" id="tabs" role="toolbar" aria-label="과정별 후기"></div>
@@ -421,8 +405,6 @@ function start(){
     share:'<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>'
   };
   $("whys").innerHTML = REASONS.map(r => `<div class="why"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true">${WICON[r.icon] || WICON.expert}</svg></span><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div>`).join("");
-  /* 후기 섹션 제목 숫자 */
-  $("storyTitle").querySelector(".hl").textContent = MONTHLY.reduce((a,m) => a + m[1], 0).toLocaleString("ko-KR") + "번";
   /* 떠 있는 탭 바: 지금 보는 섹션 표시 */
   const tabs2 = [...document.querySelectorAll("#tabbar a")];
   const tnav = document.querySelector("#tabbar nav"); let curTab = "";
@@ -542,13 +524,6 @@ function start(){
     if (v) { const x = VIDEOS[+v.dataset.v]; open(`<video src="${esc(x.src)}" controls autoplay playsinline></video><h3>${esc(x.title)}</h3>`); return; }
   });
   
-  /* 퀵메뉴 */
-  $("qtab").addEventListener("click", () => {
-    const o = $("quick").classList.toggle("open");
-    $("qtab").setAttribute("aria-expanded", o);
-    $("qtab").setAttribute("aria-label", o ? "퀵메뉴 닫기" : "퀵메뉴 열기");
-    $("qtab").lastElementChild.textContent = o ? "›" : "‹";
-  });
   
   /* 하단 지원 바: 상단 지원 버튼이 안 보일 때 나타나요 */
   const io = new IntersectionObserver(([en]) => $("bar").classList.toggle("on", !en.isIntersecting));
