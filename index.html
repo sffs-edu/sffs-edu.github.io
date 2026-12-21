@@ -232,7 +232,7 @@ nav a:hover{color:var(--blue)}
 .rv:hover{border-color:var(--blue)}
 .rv p{margin:0;color:var(--sub);font-size:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.8em}
 .who{display:flex;align-items:center;gap:12px}
-.av{width:52px;height:52px;border-radius:10px;background:var(--tint);overflow:hidden;flex:none}
+.av{min-width:38px;padding:0 6px;height:38px;border-radius:8px;background:var(--tint);color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
 .av img{display:block;width:100%;height:100%;object-fit:cover}
 .who b{display:block;font-size:16px;font-weight:600}
 .who span{font-size:14px;color:var(--mute)}
@@ -485,7 +485,7 @@ function start(){
   }
   const card = r => `<button type="button" class="rv" data-i="${REVIEWS.indexOf(r)}">
     <p>“${esc(r.text)}”</p>
-    <div class="who"><div class="av">${avatar(r.who || "")}</div>
+    <div class="who"><div class="av">${esc(SHORT[r.course] || "RC")}</div>
     <div><b>${esc(r.session)}</b><span>${esc(r.date)} · ${esc(r.region)}${r.who ? " · " + esc(r.who) : ""}</span></div></div></button>`;
   function drawReviews(){
     let rows = REVIEWS.filter(r => cur === "all" || r.course === cur);
