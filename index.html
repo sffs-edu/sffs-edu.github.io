@@ -95,10 +95,10 @@ nav a:hover{color:var(--blue)}
 </section>
 
 <style>
-.tabbar{position:sticky;top:12px;z-index:19;display:flex;justify-content:center;padding:0 12px;margin-top:-30px;pointer-events:none}
+.tabbar{position:sticky;top:12px;z-index:19;transform:translateZ(0);display:flex;justify-content:center;padding:0 12px;margin-top:-30px;pointer-events:none}
 .tabbar nav{pointer-events:auto;display:flex;gap:2px;background:var(--blue);border-radius:999px;padding:5px;box-shadow:0 8px 24px rgba(31,90,224,.28);overflow-x:auto;scrollbar-width:none;max-width:100%}
 .tabbar nav::-webkit-scrollbar{display:none}
-.tabbar a{flex:none;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:10px 22px;border-radius:999px;transition:background .2s,color .2s}
+.tabbar a{flex:none;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:10px 22px;border-radius:999px}
 .tabbar a:hover{background:rgba(255,255,255,.14)}
 .tabbar a[aria-current]{background:#fff;color:var(--blue)}
 @media(max-width:600px){.tabbar{top:8px;margin-top:-24px}.tabbar a{font-size:14px;padding:9px 14px}}
@@ -121,7 +121,7 @@ nav a:hover{color:var(--blue)}
 .proof-sub{text-align:center;color:rgba(255,255,255,.82);font-size:17px;margin:calc(12px - clamp(28px,4vw,48px)) 0 40px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:30px 20px;text-align:center;backdrop-filter:blur(4px)}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:30px 20px;text-align:center}
 .stat b{display:block;font-size:clamp(34px,4.4vw,56px);line-height:1.1;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
 .stat b small{font-size:.45em;margin-left:2px;color:rgba(255,255,255,.85)}
 .stat span{display:block;margin-top:8px;font-size:16px;font-weight:600}
@@ -428,10 +428,13 @@ function start(){
   $("storyTitle").querySelector(".hl").textContent = MONTHLY.reduce((a,m) => a + m[1], 0).toLocaleString("ko-KR") + "번";
   /* 떠 있는 탭 바: 지금 보는 섹션 표시 */
   const tabs2 = [...document.querySelectorAll("#tabbar a")];
+  const tnav = document.querySelector("#tabbar nav"); let curTab = "";
   const spy = new IntersectionObserver(es => es.forEach(en => {
-    if (!en.isIntersecting) return;
-    tabs2.forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id));
-    const on = tabs2.find(a => a.hasAttribute("aria-current")); on?.scrollIntoView({block:"nearest", inline:"center"});
+    if (!en.isIntersecting || curTab === en.target.id) return;
+    curTab = en.target.id;
+    tabs2.forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + curTab));
+    const on = tabs2.find(a => a.hasAttribute("aria-current"));
+    if (on && tnav.scrollWidth > tnav.clientWidth) tnav.scrollTo({left: on.offsetLeft - (tnav.clientWidth - on.offsetWidth) / 2, behavior: "smooth"});
   }), {rootMargin:"-45% 0px -50% 0px"});
   ["proof","courses","why","stories","faq"].forEach(id => $(id) && spy.observe($(id)));
 /* 성과 숫자 */
