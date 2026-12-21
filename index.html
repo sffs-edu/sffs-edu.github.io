@@ -42,7 +42,6 @@ nav a:hover{color:var(--blue)}
     <nav>
       <a href="#proof">개요</a>
       <a href="#courses">교육과정</a>
-      <a href="#why">교육 특장점</a>
       <a href="#stories">교육 후기</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
@@ -92,7 +91,6 @@ nav a:hover{color:var(--blue)}
   <nav aria-label="섹션 이동">
     <a href="#proof">개요</a>
     <a href="#courses">교육과정</a>
-    <a href="#why">교육 특장점</a>
     <a href="#stories">교육 후기</a>
     <a href="#faq">자주 묻는 질문</a>
   </nav>
@@ -160,7 +158,7 @@ nav a:hover{color:var(--blue)}
 .lv .tag small{font-size:12px;font-weight:600;margin-top:4px}
 .lv.l1 .tag{background:var(--tint);color:var(--blue)}
 .lv.l2 .tag{background:#c9d7fb;color:#173f9e}
-.lv.l3 .tag{background:var(--blue);color:#fff}
+.lv.l3 .tag{background:#c9d7fb;color:#173f9e}
 .lv ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .lv li{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;background:var(--gray);border-radius:12px;padding:14px 16px}
 .lv li b{display:block;font-size:16px}
@@ -174,11 +172,15 @@ nav a:hover{color:var(--blue)}
       <h3 class="rtitle">초보에서 탑 클래스까지 흔들림 없는 성장을 위한<br><em>Off-line 교육 로드맵</em></h3>
       <div class="tracks" id="tracks"></div>
     </div>
+    <div class="why-wrap">
+    <h2 class="why-h" style="text-align:left"><em>영업개발파트 교육</em>은 이렇게 달라요</h2>
+    <div class="whys" id="whys"></div>
+    </div>
   </div>
 </section>
 
 <style>
-#why{padding-top:0}
+.why-wrap{margin-top:clamp(64px,8vw,110px)}
 .why-h{font-size:clamp(26px,3.4vw,40px);line-height:1.25;margin:0 0 clamp(28px,4vw,44px);font-weight:800;text-wrap:balance}
 .why-h em{font-style:normal;color:var(--blue)}
 .whys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -194,12 +196,7 @@ nav a:hover{color:var(--blue)}
 .why p{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.88);white-space:pre-line}
 @media(max-width:560px){.why{min-height:0}}
 </style>
-<section class="sec" id="why">
-  <div class="wrap">
-    <h2 class="why-h" style="text-align:left"><em>영업개발파트 교육</em>은 이렇게 달라요</h2>
-    <div class="whys" id="whys"></div>
-  </div>
-</section>
+
 
 
 <style>
@@ -415,7 +412,7 @@ function start(){
     const on = tabs2.find(a => a.hasAttribute("aria-current"));
     if (on && tnav.scrollWidth > tnav.clientWidth) tnav.scrollTo({left: on.offsetLeft - (tnav.clientWidth - on.offsetWidth) / 2, behavior: "smooth"});
   }), {rootMargin:"-45% 0px -50% 0px"});
-  ["proof","courses","why","stories","faq"].forEach(id => $(id) && spy.observe($(id)));
+  ["proof","courses","stories","faq"].forEach(id => $(id) && spy.observe($(id)));
 /* 성과 숫자 */
   const fmt = (n,d) => d ? n.toFixed(d) : Math.round(n).toLocaleString("ko-KR");
   $("stats").innerHTML = STATS.map((x,i) => `<div class="stat"><b data-s="${i}">${fmt(x.v,x.dec)}<small>${esc(x.unit)}</small></b><span>${esc(x.label)}</span><em>${esc(x.note)}</em></div>`).join("");
