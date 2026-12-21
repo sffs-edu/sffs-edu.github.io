@@ -1,0 +1,75 @@
+{
+  "courses": 7,
+  "courses_note": "신입부터 경력까지 로드맵 전 과정",
+  "avg_score": 4.7,
+  "avg_note": "5점 만점 · 강의 266개 평균",
+  "region_note": "서울·대전·부산·광주 등 8개 지역",
+  "monthly": [
+    {
+      "month": "25.12",
+      "attendees": 181,
+      "sessions": 3
+    },
+    {
+      "month": "26.01",
+      "attendees": 155,
+      "sessions": 3
+    },
+    {
+      "month": "26.02",
+      "attendees": 51,
+      "sessions": 1
+    },
+    {
+      "month": "26.03",
+      "attendees": 142,
+      "sessions": 3
+    },
+    {
+      "month": "26.04",
+      "attendees": 92,
+      "sessions": 2
+    },
+    {
+      "month": "26.05",
+      "attendees": 157,
+      "sessions": 3
+    },
+    {
+      "month": "26.06",
+      "attendees": 271,
+      "sessions": 4
+    },
+    {
+      "month": "26.07",
+      "attendees": 192,
+      "sessions": 4
+    },
+    {
+      "month": "26.08",
+      "attendees": 126,
+      "sessions": 3
+    },
+    {
+      "month": "26.09",
+      "attendees": 386,
+      "sessions": 7
+    },
+    {
+      "month": "26.10",
+      "attendees": 227,
+      "sessions": 6
+    },
+    {
+      "month": "26.11",
+      "attendees": 135,
+      "sessions": 5
+    },
+    {
+      "month": "26.12",
+      "attendees": 130,
+      "sessions": 4
+    }
+  ],
+  "source": "2025년 12월 ~ 2026년 12월 영업개발파트 월별 교육 운영 결과보고 기준 · 수강생은 회차별 참석 인원의 합(연인원)"
+}
