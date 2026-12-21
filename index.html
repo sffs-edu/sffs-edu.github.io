@@ -114,30 +114,27 @@ nav a:hover{color:var(--blue)}
 </div>
 
 <style>
-#proof{background:linear-gradient(125deg,#123c9c 0%,#1f5ae0 48%,#4f86ff 100%);color:#fff;position:relative;overflow:hidden}
-#proof::before{content:"";position:absolute;width:60vw;height:60vw;max-width:780px;max-height:780px;right:-18vw;top:-22vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent)}
-#proof .wrap{position:relative}
-#proof h2{color:#fff}
-.proof-sub{text-align:center;color:rgba(255,255,255,.82);font-size:17px;margin:calc(12px - clamp(28px,4vw,48px)) 0 40px}
+#proof{background:#fff}
+.proof-sub{text-align:center;color:var(--sub);font-size:17px;margin:calc(12px - clamp(28px,4vw,48px)) 0 40px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:30px 20px;text-align:center}
-.stat b{display:block;font-size:clamp(34px,4.4vw,56px);line-height:1.1;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
-.stat b small{font-size:.45em;margin-left:2px;color:rgba(255,255,255,.85)}
+.stat{background:var(--gray);border-radius:18px;padding:30px 20px;text-align:center}
+.stat b{display:block;font-size:clamp(34px,4.4vw,56px);line-height:1.1;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
+.stat b small{font-size:.45em;margin-left:2px;color:var(--ink)}
 .stat span{display:block;margin-top:8px;font-size:16px;font-weight:600}
-.stat em{display:block;font-style:normal;font-size:13px;color:rgba(255,255,255,.72);margin-top:2px}
-.grow{margin-top:40px;background:#fff;color:var(--ink);border-radius:18px;padding:28px clamp(16px,3vw,36px) 20px;box-shadow:0 12px 40px rgba(8,28,90,.25)}
+.stat em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:2px}
+.grow{margin-top:40px;background:var(--gray);border-radius:18px;padding:28px clamp(16px,3vw,36px) 20px}
 .grow h3{margin:0 0 4px;font-size:19px}
 .grow p{margin:0 0 22px;color:var(--sub);font-size:14px}
 .bars{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:clamp(4px,1vw,12px);align-items:end;height:220px}
 .gb{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
-.gb i{display:block;width:100%;max-width:46px;background:#c9d7fb;border-radius:6px 6px 0 0;transition:height .9s ease}
-.gb:last-child i{background:var(--blue)}
+.gb i{display:block;width:100%;max-width:46px;background:linear-gradient(180deg,#8fb0ff 0%,#c9d7fb 100%);border-radius:8px 8px 2px 2px;transition:height .9s ease}
+.gb:last-child i{box-shadow:0 6px 18px rgba(31,90,224,.35)}
 .gb b{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px;white-space:nowrap}
 .gb:last-child b{color:var(--blue);font-size:14px}
 .mon{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:clamp(4px,1vw,12px);margin-top:8px;text-align:center;font-size:12px;color:var(--mute)}
 @media(max-width:700px){.gb b{display:none}.gb:last-child b{display:block}.mon span:nth-child(even){visibility:hidden}}
-.src{font-size:13px;color:rgba(255,255,255,.7);text-align:right;margin:14px 0 0}
+.src{font-size:13px;color:var(--mute);text-align:right;margin:12px 0 0}
 </style>
 <section class="sec" id="proof">
   <div class="wrap">
@@ -442,7 +439,12 @@ function start(){
   $("stats").innerHTML = STATS.map((x,i) => `<div class="stat"><b data-s="${i}">${fmt(x.v,x.dec)}<small>${esc(x.unit)}</small></b><span>${esc(x.label)}</span><em>${esc(x.note)}</em></div>`).join("");
   let run = 0; const cum = MONTHLY.map(m => run += m[1]);
   const top = cum[cum.length-1];
-  $("bars").innerHTML = cum.map(c => `<div class="gb"><b>${fmt(c)}</b><i style="height:${(c/top*86).toFixed(1)}%"></i></div>`).join("");
+  const mix = (a, b, t) => "#" + [0, 2, 4].map(k => Math.round(parseInt(a.substr(k, 2), 16) * (1 - t) + parseInt(b.substr(k, 2), 16) * t).toString(16).padStart(2, "0")).join("");
+  $("bars").innerHTML = cum.map((c, k) => {
+    const t = cum.length > 1 ? k / (cum.length - 1) : 1;
+    const g = `linear-gradient(180deg,${mix("a9c2ff", "1747b8", t)} 0%,${mix("dfe8ff", "4f86ff", t)} 100%)`;
+    return `<div class="gb"><b>${fmt(c)}</b><i style="height:${(c/top*86).toFixed(1)}%;background:${g}"></i></div>`;
+  }).join("");
   $("mon").innerHTML = MONTHLY.map(m => `<span>${esc(m[0])}</span>`).join("");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const countIo = new IntersectionObserver(es => es.forEach(en => {
