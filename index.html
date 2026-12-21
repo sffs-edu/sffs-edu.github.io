@@ -137,7 +137,6 @@ nav a:hover{color:var(--blue)}
       <div class="bars" id="bars"></div>
       <div class="mon" id="mon"></div>
     </div>
-    <p class="src" id="statSrc">2025년 12월 ~ 2026년 12월 영업개발파트 월별 교육 운영 결과보고 기준 · 수강생은 회차별 참석 인원의 합(연인원)</p>
   </div>
 </section>
 
@@ -401,7 +400,7 @@ Promise.all(["settings","stats","roadmap","videos","reviews","gallery","faq","re
     {v: MONTHLY.reduce((a,m) => a + m[2], 0), unit:"회", label:"교육 운영 회차", note: sx.region_note || ""},
     {v: +sx.avg_score || 0, unit:"점", label:"평균 강의 만족도", note: sx.avg_note || "", dec:1}
   ];
-  $("statSrc").textContent = sx.source || "";
+  /* 출처 문구는 화면에 표시하지 않음 */
   ROADMAP = rm;
   VIDEOS = vd.filter(v => v.video || v.youtube).map(v => ({title:v.title, src:media(v.video), url:v.youtube, tags:v.tags || []}));
   REVIEWS = rv;
