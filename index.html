@@ -539,13 +539,17 @@ function start(){
   
   addEventListener("claude:export", e => e.detail.setRows("#track", REVIEWS.map(r => ({분류:cName(r.course), 과정:r.session, 교육월:r.date, 지역:r.region, 교육생:r.who||"", 후기:r.text}))));
   
-  /* 스크롤하면 나타나는 효과 */
-  const revealSel = ".sec h2, .rtitle, .why-h, .proof-sub, .stat, .grow, .track-c, .why, .vid, .tabs, .gal button, .faqw details, .ask";
-  document.querySelectorAll(revealSel).forEach(el => {
-    const sib = [...el.parentElement.children].filter(x => x.matches(revealSel));
+  /* 스크롤하면 나타나는 효과
+     - 개요(숫자) 섹션: 카드가 하나씩 차례로
+     - 교육 로드맵부터: 덩어리째 아래에서 위로 */
+  const staggerSel = "#proof h2, #proof .proof-sub, #proof .stat, #proof .grow";
+  document.querySelectorAll(staggerSel).forEach(el => {
+    const sib = [...el.parentElement.children].filter(x => x.matches(staggerSel));
     el.style.setProperty("--d", (Math.max(0, sib.indexOf(el)) % 5 * 0.09) + "s");
     el.classList.add("rv-up");
   });
+  document.querySelectorAll("#courses .rtitle, #courses .tracks, #courses .why-h, #courses .whys, #stories h2, #stories .vids, #stories .tabs, #stories .rail, #stories .gal, #faq h2, #faq #faqList, #faq .ask")
+    .forEach(el => el.classList.add("rv-up"));
   if (!still && "IntersectionObserver" in window) {
     const revIo = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); revIo.unobserve(en.target); } }), {rootMargin:"0px 0px -8% 0px"});
     document.querySelectorAll(".rv-up").forEach(el => revIo.observe(el));
