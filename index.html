@@ -137,6 +137,7 @@ nav a:hover{color:var(--blue)}
   <div class="rails">
     <div class="rail"><div class="track" id="track"></div></div>
     <div class="rail" id="rail2"><div class="track rev" id="track2"></div></div>
+    <button type="button" class="more-rv" id="moreRv" hidden>후기 더 보기</button>
   </div>
   <div class="wrap">
     <div class="vids" id="vids"></div>
@@ -262,6 +263,15 @@ nav a:hover{color:var(--blue)}
 #stories .chips span{background:rgba(255,255,255,.14);color:#fff}
 #stories .vid.slot .th{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6)}
 #stories .vids:empty{display:none}
+.track.list{animation:none;width:auto;flex-direction:column;gap:14px;padding-inline:clamp(16px,3.5vw,52px)}
+.rail:has(.track.list){mask-image:none;-webkit-mask-image:none}
+.track.list .rv{width:100%;max-width:none;min-height:0;border-radius:18px;padding:24px 22px;gap:20px}
+.track.list .rv:hover{transform:none;box-shadow:none}
+.track.list .rv p{font-size:15.5px;line-height:1.75;-webkit-line-clamp:5}
+.track.list .meta{flex-direction:column;align-items:flex-start;gap:10px}
+.track.list .pill{font-size:14px;padding:8px 16px}
+.track.list .by{font-size:13px}
+.more-rv{align-self:center;min-height:48px;padding:0 28px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;margin-top:6px}
 .ex{font-size:12px;color:var(--warn);background:#fff7e6;border-radius:999px;padding:1px 8px;margin-left:6px;font-weight:700}
 
 .gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
@@ -534,10 +544,21 @@ function start(){
     t.style.setProperty("--dur", rows.length * 9 + "s");
     t.innerHTML = html + html.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ');
   };
-  function drawReviews(){
+  const mobile = matchMedia("(max-width:720px)");
+  let shown = 5;
+  function drawReviews(keep){
+    if (!keep) shown = 5;
     let rows = REVIEWS.filter(r => cur === "all" || r.course === cur);
     if (cur === "all") { const g = COURSES.map(c => REVIEWS.filter(r => r.course === c.id)); rows = []; for (let i = 0; g.some(x => x[i]); i++) g.forEach(x => x[i] && rows.push(x[i])); }
     const t = $("track"), t2 = $("track2");
+    $("moreRv").hidden = true;
+    if (mobile.matches) {
+      $("rail2").hidden = true; t2.innerHTML = "";
+      t.className = "track list"; t.style.removeProperty("--dur");
+      t.innerHTML = rows.length ? rows.slice(0, shown).map((r,i) => card(r,i)).join("") : `<p style="color:rgba(255,255,255,.7);text-align:center">이 과정의 후기는 준비 중이에요.</p>`;
+      if (rows.length > shown) { $("moreRv").hidden = false; $("moreRv").textContent = `후기 더 보기 (${shown} / ${rows.length})`; }
+      return;
+    }
     if (rows.length >= 8) {
       $("rail2").hidden = false;
       fill(t, rows.filter((_,i) => i % 2 === 0), 0);
@@ -634,6 +655,8 @@ function start(){
     document.documentElement.classList.add("js-anim");
   }
   drawTabs(); drawReviews();
+  mobile.addEventListener("change", () => drawReviews());
+  $("moreRv").addEventListener("click", () => { shown += 5; drawReviews(true); });
 }
 }
 </script>
